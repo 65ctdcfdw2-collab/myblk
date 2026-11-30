@@ -125,6 +125,47 @@ body{background:radial-gradient(ellipse at 78% -12%,#4a302333,transparent 38%),r
 .toast{background:#e8c7ae;color:#211711}
 @media(prefers-color-scheme:light){/* MyBulk conserve volontairement son identité sombre */}
 
+
+/* MOTION DESIGN — micro-interactions fluides et discrètes */
+:root{--motion-ease:cubic-bezier(.2,.75,.25,1)}
+html{scroll-behavior:smooth}
+.page.active{animation:pageEnter .48s var(--motion-ease) both}
+@keyframes pageEnter{0%{opacity:0;transform:translate3d(0,12px,0);filter:blur(3px)}100%{opacity:1;transform:none;filter:blur(0)}}
+.card,.stat,.workout-card,.quick,.food-row,.quote-card,.coach-box{transition:transform .32s var(--motion-ease),border-color .32s ease,box-shadow .32s ease,background-color .32s ease}
+.stat:hover,.card:hover,.quote-card:hover{transform:translateY(-3px);border-color:#d7a17a55;box-shadow:0 16px 36px #0003}
+.quick{position:relative;overflow:hidden}
+.quick:after,.btn-primary:after{content:"";position:absolute;inset:0;transform:translateX(-130%);background:linear-gradient(105deg,transparent 35%,#ffffff20 50%,transparent 65%);transition:transform .65s var(--motion-ease);pointer-events:none}
+.quick:hover:after,.btn-primary:hover:after{transform:translateX(130%)}
+.btn-primary{position:relative;overflow:hidden;transition:transform .22s var(--motion-ease),box-shadow .22s ease,background .22s ease}
+.btn-primary:active,.btn-secondary:active,.icon-btn:active,.tab:active{transform:scale(.97)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 28px #d7a17a35}
+.nav button{position:relative;transition:color .22s ease,background .22s ease,transform .22s var(--motion-ease)}
+.nav button:hover{transform:translateX(3px)}
+.nav button.active:before{content:"";position:absolute;left:0;top:22%;bottom:22%;width:3px;border-radius:4px;background:#d7a17a;animation:navMark .28s var(--motion-ease) both}
+@keyframes navMark{from{transform:scaleY(.2);opacity:0}to{transform:scaleY(1);opacity:1}}
+.progress-track i,.mini-track i{transition:width .8s var(--motion-ease)}
+.workout-photo{transition:background-size .5s ease,filter .4s ease}
+.workout-card:hover .workout-photo{filter:saturate(1.12) brightness(1.08)}
+.workout-card:hover .workout-symbol{transform:translateY(-4px) rotate(-4deg)}
+.workout-symbol{transition:transform .3s var(--motion-ease)}
+.food-row:hover{transform:translateX(4px);border-color:#d7a17a55}
+.food-emoji{transition:transform .3s var(--motion-ease)}
+.food-row:hover .food-emoji{transform:scale(1.08) rotate(-5deg)}
+.tab{transition:all .22s var(--motion-ease)}
+.tab:hover{transform:translateY(-2px);border-color:#d7a17a66}
+.check{transition:background .2s ease,border-color .2s ease,transform .2s var(--motion-ease)}
+.check:checked{transform:scale(1.08)}
+.water-glasses button{transition:transform .2s var(--motion-ease),background .2s ease,border-color .2s ease}
+.water-glasses button:hover{transform:translateY(-3px)}
+.toast.show{animation:toastPop .35s var(--motion-ease) both}
+@keyframes toastPop{0%{opacity:0;transform:translate(-50%,14px) scale(.96)}100%{opacity:1;transform:translate(-50%,0) scale(1)}}
+.hero .tag{animation:tagFloat 5s ease-in-out infinite}
+@keyframes tagFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+
 </style></head>
 <body><div class="app">
 <aside class="sidebar">
