@@ -370,6 +370,37 @@ button:focus-visible,input:focus-visible{outline:2px solid #f0a17e;outline-offse
 
 /* XP level progression */
 .xp-level-panel{margin:0 0 18px;padding:22px;background:linear-gradient(125deg,#24291f,#1b201b 68%,#30221e);border-color:#424a39}.xp-level-top{display:flex;justify-content:space-between;align-items:center;gap:15px}.xp-level-top h3{font:900 30px 'Barlow Condensed';text-transform:uppercase;margin:5px 0;color:var(--lime)}.xp-level-top p{margin:0;color:#b0b6a9;font-size:11px}.xp-total{text-align:right}.xp-total strong{display:block;font:900 34px 'Barlow Condensed';color:#f5f5ed}.xp-total small{font-size:9px;letter-spacing:1.5px;color:#aeb4a9}.xp-progress-track{height:12px;background:#10130f;border:1px solid #424a39;border-radius:20px;overflow:hidden;margin-top:20px}.xp-progress-track i{height:100%;display:block;width:0;background:linear-gradient(90deg,#d87958,#f0a17e);border-radius:20px;box-shadow:0 0 18px #f0a17e55;transition:width .65s ease}.xp-progress-labels{display:flex;justify-content:space-between;gap:12px;margin-top:8px;color:#aeb4a9;font-size:10px}.xp-progress-labels b{color:#f0a17e}.xp-level-steps{display:flex;gap:7px;flex-wrap:wrap;margin-top:17px}.xp-level-steps span{padding:6px 9px;border-radius:20px;border:1px solid #3b4237;color:#818a7d;font-size:9px}.xp-level-steps span.unlocked{background:#f0a17e18;border-color:#b9775e;color:#f0a17e}.recipe-copy p{min-height:58px;line-height:1.55}@media(max-width:620px){.xp-level-panel{padding:17px}.xp-level-top h3{font-size:25px}.xp-level-steps{gap:5px}.xp-level-steps span{font-size:8px}}
+
+/* MOBILE POLISH — touch targets, safe areas, readable cards */
+html{scroll-padding-top:16px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{overflow-x:hidden;overscroll-behavior-x:none}
+img,svg,canvas,video{max-width:100%;height:auto}
+button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
+button,.nav button{touch-action:manipulation}
+input,select,textarea{font-size:16px!important;max-width:100%}
+:focus-visible{outline:2px solid #f0a17e;outline-offset:3px}
+@media(max-width:720px){
+ body{min-width:320px}.app,.shell,.layout{max-width:100%;overflow-x:clip}
+ .main{width:100%;max-width:100%;padding:14px 12px calc(104px + env(safe-area-inset-bottom));margin:0}
+ .sidebar{position:fixed!important;left:0;right:0;top:auto!important;bottom:0;width:100%!important;height:auto!important;min-height:0!important;z-index:80;padding:7px 5px calc(7px + env(safe-area-inset-bottom));border:0;border-top:1px solid #39312e;backdrop-filter:blur(18px);background:#171513f2}
+ .nav{display:flex!important;flex-direction:row!important;justify-content:space-around;align-items:stretch;gap:2px;width:100%;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
+ .nav::-webkit-scrollbar{display:none}.nav button{flex:1 0 0;min-width:0;min-height:54px;padding:6px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:9px;line-height:1.1;white-space:normal;text-align:center;border-radius:9px}
+ .nav button .ico{font-size:18px;line-height:1.1;margin:0}
+ .topbar{gap:8px;align-items:center;flex-wrap:wrap}.topbar h1{font-size:clamp(21px,6vw,27px)}
+ .page-intro,.section-head{gap:10px;align-items:flex-start;flex-wrap:wrap}.page-intro h2{font-size:clamp(25px,7vw,34px)}
+ .grid,.stats,.challenge-stats{min-width:0}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.stat{min-width:0;padding:12px}.stat-value{font-size:26px;overflow-wrap:anywhere}
+ .recipe-toolbar{align-items:stretch;gap:9px}.recipe-toolbar>.field,.recipe-toolbar input{width:100%;max-width:none;min-width:0;flex:1 1 100%}.recipe-filters{width:100%;overflow-x:auto;flex-wrap:nowrap;padding:2px 0 7px;scrollbar-width:none}.recipe-filters::-webkit-scrollbar{display:none}.recipe-filters button{flex:0 0 auto;min-height:40px}
+ .recipe-grid,.challenge-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.recipe-card{min-width:0}.recipe-art{height:78px;font-size:34px}.recipe-copy{padding:10px}.recipe-copy h3{font-size:17px;line-height:1.12}.recipe-copy p{font-size:11px;min-height:0;line-height:1.45}.recipe-meta{gap:5px;flex-wrap:wrap;font-size:9px}.recipe-actions{gap:5px;flex-wrap:wrap}.recipe-actions button{min-height:40px;padding:8px 5px;font-size:10px}
+ .challenge-hero{min-width:0;gap:10px;padding:16px}.challenge-hero>div:first-child{min-width:0}.challenge-hero h2{font-size:clamp(25px,7vw,32px);overflow-wrap:anywhere}.challenge-hero p{font-size:12px}.challenge-orbit{width:66px;height:66px;font-size:27px;box-shadow:none;flex:0 0 66px}
+ .quest-card{min-width:0;padding:12px}.quest-card h3{font-size:18px;line-height:1.1}.quest-card p{font-size:10px;line-height:1.45}.quest-card button{min-height:42px;padding:9px 7px;font-size:11px}
+ .xp-level-panel{min-width:0;padding:15px}.xp-level-top{align-items:flex-start}.xp-level-top h3{font-size:24px}.xp-total strong{font-size:28px}.xp-progress-labels{font-size:9px;flex-wrap:wrap}.xp-level-steps{gap:5px}.xp-level-steps span{font-size:8px;padding:6px 7px}
+ .recipe-modal{padding:10px;align-items:end}.recipe-modal-box{width:100%;max-height:calc(92dvh - env(safe-area-inset-bottom));padding:17px;border-radius:16px 16px 10px 10px;overscroll-behavior:contain}.challenge-proof-box{padding-bottom:calc(18px + env(safe-area-inset-bottom))}.recipe-modal-box h2{font-size:26px}.recipe-modal-box button{min-height:44px}.challenge-upload-label input{width:100%;font-size:16px}
+ .home-challenge-promo{gap:12px}.home-challenge-promo button,.btn-primary,.btn-secondary{min-height:44px}.dash-metrics{gap:9px}.dash-metric{min-width:0;padding:12px}.metric-number{font-size:30px}
+}
+@media(max-width:390px){
+ .main{padding-left:10px;padding-right:10px}.recipe-grid,.challenge-grid{grid-template-columns:1fr}.recipe-art{height:86px}.recipe-copy h3{font-size:19px}.recipe-actions button{flex:1 1 100%}.nav button{font-size:8px}.nav button .ico{font-size:17px}.challenge-orbit{display:none}.challenge-hero{display:block}.challenge-hero h2{font-size:27px}
+}
+@media(hover:none){.recipe-card:hover{transform:none;box-shadow:none}.nav button:active,.recipe-actions button:active,.quest-card button:active{transform:scale(.98)}}
 </style></head>
 <body><div class="app">
 <aside class="sidebar">
