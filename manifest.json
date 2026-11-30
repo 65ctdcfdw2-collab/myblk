@@ -1,12 +1,12 @@
 {
-  "name": "MyBulk — Coach prise de masse",
+  "name": "MyBulk — Performance & Fitness",
   "short_name": "MyBulk",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#0b1020",
-  "theme_color": "#111827",
-  "description": "Ton coach personnel de prise de masse",
+  "background_color": "#0b0d12",
+  "theme_color": "#0b0d12",
+  "description": "Ton espace personnel pour l’entraînement, la nutrition et la progression.",
   "icons": [
     {
       "src": "icon.svg",
