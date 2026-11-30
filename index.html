@@ -412,6 +412,10 @@ input,select,textarea{font-size:16px!important;max-width:100%}
 .planner-preferences{grid-template-columns:repeat(3,minmax(0,1fr))}.planner-preferences label{min-width:0}.planner-count{font-size:12px;color:var(--lime);margin:12px 0}.plan-meal-info{flex:1;min-width:115px}.plan-meal-info small:first-child{color:var(--lime);text-transform:uppercase;letter-spacing:.6px;font-size:9px}.plan-meal-info b{display:block;font-size:12px;margin:3px 0}.plan-swap{width:min(180px,100%);min-width:0;padding:8px;font-size:11px!important}
 @media(max-width:900px){.planner-preferences{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.planner-preferences{grid-template-columns:1fr}.plan-meal{align-items:flex-start;flex-wrap:wrap}.plan-meal-info{flex:1 1 calc(100% - 50px)}.plan-swap{flex:1 1 100%;width:100%;min-height:42px}.plan-meal button{min-height:40px}}
+
+/* Recipe taste memory */
+.planner-check{display:flex!important;align-items:center;gap:9px;align-self:end;min-height:42px;padding:10px 12px;background:#171a16;border:1px solid var(--line);border-radius:9px;color:var(--text)!important}.planner-check input{accent-color:#f0a17e;width:18px;height:18px}.planner-preference-summary{align-self:end;color:var(--lime);font-size:11px;padding:12px 4px}.plan-actions{display:flex;gap:5px;flex-wrap:wrap}.plan-actions button{font-size:10px;padding:7px 8px;min-height:34px}
+@media(max-width:620px){.plan-actions{width:100%}.plan-actions button{flex:1}.planner-check{width:100%}}
 </style></head>
 <body><div class="app">
 <aside class="sidebar">
@@ -479,6 +483,8 @@ input,select,textarea{font-size:16px!important;max-width:100%}
    <label>Collations / snacks / semaine<input class="field" id="plan-snacks" type="number" min="0" max="42" value="7"></label>
    <label>Ingrédients à éviter<input class="field" id="plan-avoid" placeholder="Ex. saumon, arachide, champignons"></label>
    <label>Préférences / envies<input class="field" id="plan-prefer" placeholder="Ex. poulet, saumon, végétarien"></label>
+   <label class="planner-check"><input type="checkbox" id="plan-favorites-first" checked> Favoriser mes recettes favorites</label>
+   <div class="planner-preference-summary" id="planner-preference-summary"></div>
    <button class="btn-primary" id="generate-week-plan" type="button">Créer mon planning ↗</button>
   </div>
   <p class="planner-count" id="plan-count-summary">28 éléments à planifier par semaine.</p>
@@ -533,7 +539,7 @@ input,select,textarea{font-size:16px!important;max-width:100%}
 const $=id=>document.getElementById(id);
 const toLocalISO=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const today=()=>toLocalISO(new Date());
-const defaults={profile:{name:'Athlète',goal:'Prise de muscle'},targets:{kcal:2500,protein:150,carbs:280,fat:80},meals:[],weights:[],sessions:[],cardio:[],measurements:[],habits:{},water:{},sleep:{},challengeDone:{}};
+const defaults={profile:{name:'Athlète',goal:'Prise de muscle'},targets:{kcal:2500,protein:150,carbs:280,fat:80},meals:[],weights:[],sessions:[],cardio:[],measurements:[],habits:{},water:{},sleep:{},challengeDone:{},recipeFavorites:[],recipeDislikes:[]};
 let data=loadData();
 function normalizeData(raw){
  const d=Object.assign({},defaults,raw&&typeof raw==='object'?raw:{});
@@ -541,6 +547,7 @@ function normalizeData(raw){
  d.targets=Object.assign({},defaults.targets,d.targets||{});
  ['meals','weights','sessions','cardio','measurements'].forEach(k=>{if(!Array.isArray(d[k]))d[k]=[]});
  ['habits','water','sleep','challengeDone'].forEach(k=>{if(!d[k]||typeof d[k]!=='object'||Array.isArray(d[k]))d[k]={}});
+ ['recipeFavorites','recipeDislikes'].forEach(k=>{if(!Array.isArray(d[k]))d[k]=[]});
  return d;
 }
 function loadData(){try{return normalizeData(JSON.parse(localStorage.getItem('mybulk-data')||'{}'))}catch(e){return normalizeData({})}}
@@ -813,13 +820,14 @@ if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.ser
  function prefs(){return {goal:el('plan-goal').value,people:+el('plan-people').value,avoid:el('plan-avoid').value.toLocaleLowerCase('fr').split(',').map(x=>x.trim()).filter(Boolean),prefer:el('plan-prefer').value.toLocaleLowerCase('fr').split(',').map(x=>x.trim()).filter(Boolean),counts:Object.fromEntries(Object.entries(fields).map(([k,id])=>[k,Math.max(0,Math.min(42,Number(el(id).value)||0))]))}}
  function matches(r,terms){const text=(r.name+' '+r.desc+' '+r.ingredients.join(' ')).toLocaleLowerCase('fr');return terms.some(t=>text.includes(t))}
  function candidates(kind,p){
-  let list=recipes.filter(r=>r.type===types[kind]&&!matches(r,p.avoid));
+  let list=recipes.filter(r=>r.type===types[kind]&&!matches(r,p.avoid)&&!data.recipeDislikes.includes(r.id));
   if(p.prefer.length){const preferred=list.filter(r=>matches(r,p.prefer));if(preferred.length)list=preferred.concat(list.filter(r=>!preferred.includes(r)))}
+  if(el('plan-favorites-first')?.checked){const fav=list.filter(r=>data.recipeFavorites.includes(r.id));if(fav.length)list=fav.concat(list.filter(r=>!fav.includes(r)))}
   return list;
  }
  function score(r,p){let n=Math.random()*3;if(p.goal==='prise')n+=r.p*.9+(r.kcal>350?4:0);if(p.goal==='seche')n+=r.p*1.1-r.kcal/120;if(p.goal==='hormonal')n+=(r.f>=10?2:0)+(r.type==='Déjeuner'||r.type==='Dîner'?2:0);if(p.goal==='equilibre')n+=r.type==='Déjeuner'||r.type==='Dîner'?3:1;if(p.prefer.length&&matches(r,p.prefer))n+=100;return n}
- function updateSummary(){const p=prefs(),total=Object.values(p.counts).reduce((a,b)=>a+b,0);el('plan-count-summary').textContent=total+' éléments à planifier : '+Object.entries(p.counts).map(([k,v])=>v+' '+typeNames[k].toLowerCase()+(v>1?'s':'')).join(' · ')+'.';}
- Object.values(fields).forEach(id=>el(id).addEventListener('input',updateSummary));updateSummary();
+ function updateSummary(){const p=prefs(),total=Object.values(p.counts).reduce((a,b)=>a+b,0);el('plan-count-summary').textContent=total+' éléments à planifier : '+Object.entries(p.counts).map(([k,v])=>v+' '+typeNames[k].toLowerCase()+(v>1?'s':'')).join(' · ')+'.';const box=el('planner-preference-summary');if(box)box.textContent='♥ '+data.recipeFavorites.length+' favoris · '+data.recipeDislikes.length+' recettes masquées';}
+ Object.values(fields).forEach(id=>el(id).addEventListener('input',updateSummary));el('plan-favorites-first').addEventListener('change',updateSummary);updateSummary();
  function makePlan(){
   const p=prefs(),total=Object.values(p.counts).reduce((a,b)=>a+b,0);if(!total){el('weekly-plan-output').innerHTML='<div class="empty">Indique au moins un repas ou une collation à planifier.</div>';el('weekly-shopping').hidden=true;return}
   plan=[];let seq=0;
@@ -835,7 +843,7 @@ if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.ser
  }
  function render(){
   const out=el('weekly-plan-output');
-  out.innerHTML=days.map((name,d)=>{const items=plan.filter(x=>x.day===d);return items.length?'<div class="plan-day"><h3>'+name+'</h3>'+items.map(x=>'<article class="plan-meal"><span class="plan-emoji">'+x.recipe.emoji+'</span><div class="plan-meal-info"><small>'+typeNames[x.kind]+'</small><b>'+x.recipe.name+'</b><small>'+x.recipe.time+' min · '+x.recipe.kcal+' kcal / personne</small></div><select class="field plan-swap" data-swap="'+x.id+'" aria-label="Remplacer '+x.recipe.name+'">'+candidates(x.kind,prefs()).map(r=>'<option value="'+r.id+'" '+(r.id===x.recipe.id?'selected':'')+'>'+r.name+'</option>').join('')+'</select><button type="button" class="btn-secondary" data-plan-recipe="'+x.recipe.id+'">Recette</button></article>').join('')+'</div>':''}).join('');
+  out.innerHTML=days.map((name,d)=>{const items=plan.filter(x=>x.day===d);return items.length?'<div class="plan-day"><h3>'+name+'</h3>'+items.map(x=>'<article class="plan-meal"><span class="plan-emoji">'+x.recipe.emoji+'</span><div class="plan-meal-info"><small>'+typeNames[x.kind]+'</small><b>'+x.recipe.name+'</b><small>'+x.recipe.time+' min · '+x.recipe.kcal+' kcal / personne</small></div><select class="field plan-swap" data-swap="'+x.id+'" aria-label="Remplacer '+x.recipe.name+'">'+candidates(x.kind,prefs()).map(r=>'<option value="'+r.id+'" '+(r.id===x.recipe.id?'selected':'')+'>'+r.name+'</option>').join('')+'</select><div class="plan-actions"><button type="button" class="btn-secondary" data-fav="'+x.recipe.id+'">'+(data.recipeFavorites.includes(x.recipe.id)?'♥ Favori':'♡ Favori')+'</button><button type="button" class="btn-secondary" data-dislike="'+x.recipe.id+'">Pas fan</button><button type="button" class="btn-secondary" data-plan-recipe="'+x.recipe.id+'">Recette</button></div></article>').join('')+'</div>':''}).join('');
   renderShopping();
  }
  function renderShopping(){
@@ -847,5 +855,5 @@ if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.ser
  }
  el('generate-week-plan').addEventListener('click',makePlan);
  el('weekly-plan-output').addEventListener('change',e=>{const sel=e.target.closest('[data-swap]');if(!sel)return;const item=plan.find(x=>x.id===Number(sel.dataset.swap)),r=recipes.find(x=>x.id===sel.value);if(item&&r){item.recipe=r;render()}});
- el('weekly-plan-output').addEventListener('click',e=>{const b=e.target.closest('[data-plan-recipe]');if(b)openRecipe(b.dataset.planRecipe)});
+ el('weekly-plan-output').addEventListener('click',e=>{const fav=e.target.closest('[data-fav]'),dis=e.target.closest('[data-dislike]'),b=e.target.closest('[data-plan-recipe]');if(fav){const id=fav.dataset.fav;data.recipeFavorites=data.recipeFavorites.includes(id)?data.recipeFavorites.filter(x=>x!==id):[...data.recipeFavorites,id];localStorage.setItem('mybulk-data',JSON.stringify(data));updateSummary();render();toast(data.recipeFavorites.includes(id)?'Recette ajoutée aux favoris':'Recette retirée des favoris');return}if(dis){const id=dis.dataset.dislike;data.recipeDislikes=[...new Set([...data.recipeDislikes,id])];localStorage.setItem('mybulk-data',JSON.stringify(data));plan=plan.filter(x=>x.recipe.id!==id);render();updateSummary();toast('Recette masquée pour les prochains plannings');return}if(b)openRecipe(b.dataset.planRecipe)});
 })();</script></body></html>
