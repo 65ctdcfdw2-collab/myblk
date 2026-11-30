@@ -244,6 +244,119 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal-ready .reveal{opacity:1;transform:none}}
 
+
+/* MYBULK — editorial performance interface */
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap');
+:root{--bg:#0b0d0b;--panel:#141814;--panel2:#1b211a;--line:#2a3228;--muted:#9ca497;--text:#f2f4ed;--lime:#d4ff3f;--orange:#ff653d;--side:224px;--radius:8px;color-scheme:dark}
+html,body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif}
+body{background-image:linear-gradient(90deg,#ffffff04 1px,transparent 1px),linear-gradient(#ffffff04 1px,transparent 1px);background-size:48px 48px}
+.sidebar{background:#0e110e;border-color:#252d23;padding:27px 14px}
+.brand{font:900 27px 'Archivo Black',sans-serif;letter-spacing:-1.8px;text-transform:uppercase;color:#f4f5ef;padding-bottom:54px}
+.brand-mark{background:var(--lime);color:#111;border-radius:4px;font:900 23px 'Archivo Black';transform:skew(-8deg)}
+.brand span em{color:var(--lime)}
+.nav-label,.eyebrow{color:#84907d;letter-spacing:2px}
+.nav button{border-radius:4px;color:#9da598;padding:13px 12px;transition:.25s}
+.nav button.active{background:var(--lime);color:#111;border-color:var(--lime);font-weight:800;box-shadow:5px 5px 0 #6e8c21}
+.nav button:hover:not(.active){background:#1c241a;color:white;transform:translateX(4px)}
+.nav .ico{font-size:18px}
+.avatar{background:var(--lime);color:#111;border-radius:4px}
+.main{padding:32px clamp(20px,4vw,62px) 80px}
+.topbar{border:0;margin-bottom:22px;padding-bottom:0}
+.topbar h1{font:800 30px 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.3px;color:#f2f4ed}
+.date-pill,.icon-btn,.field,.btn-secondary{background:#151a15;border:1px solid #30382d;color:#eff2e9;border-radius:5px}
+.page.active{animation:pageCut .48s cubic-bezier(.2,.8,.2,1)}
+@keyframes pageCut{from{opacity:0;transform:translateY(12px);clip-path:inset(8% 0 0)}to{opacity:1;transform:none;clip-path:inset(0)}}
+.dash-kicker{display:flex;align-items:center;gap:10px;color:#9da797;font-size:9px;font-weight:800;letter-spacing:2px;margin:6px 0 15px}
+.live-dot{width:7px;height:7px;background:var(--lime);border-radius:50%;display:inline-block;box-shadow:0 0 0 0 #d4ff3f80;animation:livePulse 1.8s infinite}
+@keyframes livePulse{70%{box-shadow:0 0 0 8px #d4ff3f00}100%{box-shadow:0 0 0 0 #d4ff3f00}}
+.dash-date{margin-left:auto;color:#677260;font-weight:600}
+.dash-hero{min-height:405px;display:grid;grid-template-columns:1.05fr .95fr;position:relative;overflow:hidden;background:#171d15;border:1px solid #34402c;border-radius:5px;isolation:isolate}
+.dash-hero:before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,#10150f 0%,#11170f 44%,#12170d88 72%,#12170d20),url('https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=1800&q=90') center/cover;opacity:.95;z-index:-1;animation:heroDrift 18s ease-in-out infinite alternate}
+@keyframes heroDrift{to{transform:scale(1.07) translateX(-1%)}}
+.dash-hero-copy{padding:clamp(28px,5vw,66px);align-self:center;z-index:1}
+.dash-index{font-size:9px;letter-spacing:2px;color:#91a181;font-weight:800}
+.dash-hero h2{font:900 clamp(62px,8vw,112px)/.79 'Archivo Black',sans-serif;letter-spacing:-6px;margin:27px 0 24px;color:#f4f5ef}
+.dash-hero h2 i{font-style:normal;color:var(--lime)}
+.dash-hero-copy p{font-size:13px;color:#c0c8b9;max-width:340px;line-height:1.8;margin-bottom:26px}
+.dash-cta{border:0;background:var(--lime);color:#111;padding:15px 18px;font-size:10px;font-weight:900;letter-spacing:1px;border-radius:3px;display:flex;gap:30px;align-items:center;transition:.25s}
+.dash-cta:hover{background:white;transform:translateY(-3px);box-shadow:0 12px 30px #0008}
+.dash-cta b{font-size:18px}
+.dash-hero-art{position:relative;min-height:300px;display:grid;place-items:center}
+.orbit{position:absolute;border:1px solid #d4ff3f35;border-radius:50%;width:min(29vw,320px);aspect-ratio:1;animation:spin 22s linear infinite}
+.orbit:after{content:"";position:absolute;top:12%;left:9%;width:9px;height:9px;background:var(--lime);border-radius:50%;box-shadow:0 0 20px var(--lime)}
+.orbit-b{width:min(22vw,240px);border-style:dashed;animation-direction:reverse;animation-duration:30s}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero-number{font:900 clamp(76px,10vw,140px)/.8 'Barlow Condensed',sans-serif;color:var(--lime);text-shadow:0 8px 50px #000;transform:rotate(-8deg)}
+.hero-number span{font:700 16px 'DM Sans';color:#fff}
+.hero-stamp{position:absolute;top:18%;right:13%;font:900 17px/.86 'Archivo Black';color:#f5f5ec;transform:rotate(9deg);border:2px solid var(--orange);padding:9px;letter-spacing:-1px}
+.hero-caption{position:absolute;bottom:12%;right:12%;font-size:8px;letter-spacing:2px;line-height:1.7;color:#d7e2cb}
+.dash-vertical{position:absolute;right:9px;top:50%;writing-mode:vertical-rl;font-size:8px;letter-spacing:3px;color:#b2bd9f}
+.dash-overview-head{display:flex;justify-content:space-between;align-items:end;margin:36px 0 15px}
+.dash-overview-head h3,.dash-panel-head h3{font:800 27px 'Barlow Condensed';letter-spacing:.5px;margin:5px 0 0;color:#f1f3e9}
+.dash-overview-head h3 span{color:var(--lime)}
+.dash-link{background:none;border:0;color:var(--lime);font-size:9px;font-weight:800;letter-spacing:1px}
+.dash-metrics{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:10px}
+.dash-metric{position:relative;min-height:155px;overflow:hidden;background:#151a14;border:1px solid #2c3627;padding:20px 21px;border-radius:4px;transition:transform .3s,border-color .3s}
+.dash-metric:hover{transform:translateY(-5px);border-color:var(--lime)}
+.metric-primary{background:var(--lime);color:#111;border-color:var(--lime)}
+.metric-label{display:flex;justify-content:space-between;font-size:9px;font-weight:900;letter-spacing:1.2px;color:#9ca795}
+.metric-primary .metric-label{color:#39451f}
+.metric-number{font:900 clamp(34px,4vw,52px)/1 'Barlow Condensed';letter-spacing:-1px;margin:23px 0 18px;color:#f4f5ef;position:relative;z-index:1}
+.metric-primary .metric-number{color:#111}
+.metric-number small{font:700 11px 'DM Sans';letter-spacing:0;color:#9da797}
+.metric-primary .metric-number small{color:#46522c}
+.metric-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:8px;letter-spacing:1px;font-weight:800;color:#8c9882}
+.metric-primary .metric-bottom{color:#4d5b2d}
+.metric-bottom b{font-size:17px;color:var(--lime)}
+.metric-bar{height:4px;background:#758a3b55;flex:1;max-width:100px}.metric-bar i{display:block;height:100%;background:#111;width:0;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.metric-ghost{position:absolute;right:10px;bottom:-25px;font:900 95px 'Barlow Condensed';color:#ffffff06;pointer-events:none}
+.metric-primary .metric-ghost{color:#1111}
+.dash-lower{display:grid;grid-template-columns:1.5fr .8fr;gap:10px;margin-top:10px}
+.dash-week-panel,.dash-side-note{background:#141914;border:1px solid #2b3528;border-radius:4px;padding:23px}
+.dash-panel-head{display:flex;justify-content:space-between;align-items:center}
+.dash-panel-head h3{font-size:23px}
+.dash-chip{font-size:8px;letter-spacing:1px;color:var(--lime);display:flex;align-items:center;gap:7px}
+.dash-weekline{display:flex;align-items:center;gap:18px;padding:20px 0}
+.week-orbit{width:58px;height:58px;border:1px solid var(--lime);border-radius:50%;display:grid;place-content:center;text-align:center;font:800 20px 'Barlow Condensed';color:var(--lime)}
+.week-orbit span{font:700 7px 'DM Sans';letter-spacing:1px}
+.dash-weekline p{font-size:11px;color:#9ca497;line-height:1.7}.dash-weekline b{color:#f0f3e8}
+.dash-shortcuts{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.dash-shortcuts button{background:#1d241b;border:1px solid #303b2a;color:#dce4d3;padding:12px 10px;text-align:left;font-size:8px;font-weight:800;letter-spacing:.5px;display:flex;gap:7px;align-items:center;transition:.2s}
+.dash-shortcuts button:hover{border-color:var(--lime);color:var(--lime);transform:translateY(-2px)}
+.dash-shortcuts button span{font-size:17px;color:var(--lime)}.dash-shortcuts button b{margin-left:auto}
+.dash-side-note{background:var(--orange);color:#111;display:flex;flex-direction:column;justify-content:space-between;min-height:210px}
+.dash-note-mark{font:900 32px 'Archivo Black';letter-spacing:-3px}
+.dash-side-note .dash-index{color:#553022}
+.dash-side-note blockquote{font:900 clamp(23px,3vw,34px)/1 'Barlow Condensed';text-transform:uppercase;letter-spacing:-.4px;margin:20px 0}
+.dash-side-note blockquote i{font-style:normal;color:#fff}
+.dash-note-foot{font-size:8px;font-weight:900;letter-spacing:1.5px}
+.stat,.card,.quote-card,.workout-card,.quick{background:#151a15;border:1px solid #2d3629;border-radius:5px;box-shadow:none}
+.stat-value,.macro b{color:#f4f5ed;font-family:'Barlow Condensed';font-size:30px}
+.btn-primary{background:var(--lime);border-color:var(--lime);color:#111;border-radius:3px;font-weight:900}
+.btn-primary:hover{background:#efffc0;color:#111}
+.btn-secondary{border-radius:3px}
+.section-head h2,.page-intro h2,.card-title h3{font:800 27px 'Barlow Condensed';text-transform:uppercase;color:#f1f3e9}
+.section-head p,.page-intro p,.workout-card p,.food-detail small,.record span{color:#9ca497}
+.badge{background:#273222;color:var(--lime);border-radius:2px}
+.workout-card h3{font:800 25px 'Barlow Condensed';text-transform:uppercase;color:#f4f5ed}
+.workout-photo{border-radius:3px;filter:saturate(.85)}
+.workout-symbol,.activity-ico,.food-emoji,.stat-icon{background:#263221;color:var(--lime);border-radius:4px}
+.tabs .tab{background:#151a15;border:1px solid #30382c;color:#aab4a1;border-radius:3px}
+.tabs .tab.active{background:var(--lime);color:#111;border-color:var(--lime)}
+.food-row,.macro,.bubble{background:#1d241c;border-color:#303a2b;color:#e9ede3}
+.field:focus{border-color:var(--lime);box-shadow:0 0 0 3px #d4ff3f18}
+.chart .line{stroke:var(--lime);stroke-dasharray:600;stroke-dashoffset:600;animation:chartDraw 1.5s .2s ease forwards}
+@keyframes chartDraw{to{stroke-dashoffset:0}}
+.check{background:#151a15;border-color:#4b5844;border-radius:3px}.check:checked{background:var(--lime);border-color:var(--lime)}.check:checked:after{color:#111}
+.water-glasses button{background:#1a2118;border-color:#394632;color:var(--lime);border-radius:3px}.water-glasses button.filled{background:var(--lime);color:#111}
+.coach-box{background:linear-gradient(120deg,#263321,#151a15);border:1px solid #405035;border-radius:5px}.coach-box h3{font:900 32px 'Barlow Condensed';text-transform:uppercase;color:white}.coach-box p{color:#bdc8b3}
+.bubble{border-radius:4px}.bubble.user{background:var(--lime);color:#111}
+.toast{background:var(--lime);color:#111;border-radius:3px}
+.record{border-color:#2d3629}
+button:focus-visible,input:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+@media(max-width:900px){.dash-hero{grid-template-columns:1fr .65fr}.dash-hero h2{font-size:clamp(58px,9vw,90px)}.dash-metrics{grid-template-columns:1fr 1fr}.metric-primary{grid-column:1/-1}.dash-lower{grid-template-columns:1fr}.dash-side-note{min-height:170px}}
+@media(max-width:720px){.sidebar{background:#0e110ef2;border-color:#30382c}.nav button.active{background:var(--lime);color:#111}.main{padding:18px 14px 100px}.dash-kicker{font-size:8px;letter-spacing:1px}.dash-date{display:none}.dash-hero{grid-template-columns:1fr;min-height:500px}.dash-hero:before{background-position:62% center}.dash-hero-copy{padding:34px 23px 10px;align-self:start}.dash-hero h2{font-size:clamp(64px,17vw,92px);letter-spacing:-4px}.dash-hero-art{min-height:190px}.orbit{width:170px}.orbit-b{width:130px}.hero-number{font-size:84px}.hero-stamp{right:19%;top:10%;font-size:13px}.hero-caption{right:16%;bottom:8%}.dash-vertical{display:none}.dash-overview-head{align-items:start;gap:10px}.dash-overview-head h3{font-size:23px}.dash-link{max-width:105px;line-height:1.5;text-align:right}.dash-metrics{grid-template-columns:1fr 1fr}.metric-primary{grid-column:1/-1}.dash-metric{padding:15px;min-height:138px}.metric-number{font-size:35px}.dash-shortcuts{grid-template-columns:1fr}.dash-shortcuts button{padding:13px}.dash-side-note{min-height:180px}.topbar h1{font-size:25px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style></head>
 <body><div class="app">
 <aside class="sidebar">
@@ -262,19 +375,21 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 <main class="main">
 <header class="topbar"><div><div class="eyebrow" id="top-eyebrow">TON ESPACE DE PERFORMANCE</div><h1 id="top-title">Vue d'ensemble</h1></div><div class="top-actions"><div class="date-pill" id="today-date"></div><button class="icon-btn" title="Réglages" onclick="go('settings')">⚙</button></div></header>
 <section class="page active" id="page-home">
- <div class="minimal-welcome"><div class="eyebrow">MYBULK / ESPACE PERSONNEL</div><h2>Moins de bruit.<br><span>Plus de progrès.</span></h2><p id="welcome-date">Ton parcours, à ton rythme.</p></div>
- <div class="minimal-hero">
-  <div class="minimal-hero-bg"></div>
-  <div class="minimal-hero-content"><span class="tag">TA PROCHAINE ÉTAPE</span><h3>Le meilleur moment,<br>c’est maintenant.</h3><p>Une séance à la fois. Construis ta régularité.</p><button class="btn-primary" onclick="go('training')">Démarrer une séance <span>↗</span></button></div>
+ <div class="dash-kicker"><span class="live-dot"></span> MYBULK / PERFORMANCE SYSTEM <span class="dash-date" id="welcome-date">TON ESPACE. TON RYTHME.</span></div>
+ <div class="dash-hero">
+  <div class="dash-hero-copy"><div class="dash-index">01 — BUILD YOURSELF</div><h2>SHOW UP.<br><i>GET</i> STRONGER.</h2><p>Chaque répétition compte. Chaque journée construit la suite.</p><button class="dash-cta" onclick="go('training')">LANCER UNE SÉANCE <b>↗</b></button></div>
+  <div class="dash-hero-art"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="hero-number">01<span>/07</span></div><div class="hero-stamp">NO<br>OFF<br>SWITCH</div><div class="hero-caption">CONSISTENCY<br>OVER INTENSITY</div></div>
+  <div class="dash-vertical">TRAIN / EAT / RECOVER / REPEAT</div>
  </div>
- <div class="minimal-bottom">
-  <div class="minimal-section-title"><div><span class="eyebrow">AUJOURD’HUI</span><h3>Ton suivi</h3></div><button class="text-link" onclick="go('progress')">Voir tout ↗</button></div>
-  <div class="minimal-tracker">
-   <div class="minimal-track-item"><span>Calories</span><strong id="s-kcal">0 <small>/ 2 500 kcal</small></strong><div class="progress-track"><i id="home-cal-bar" style="width:0%"></i></div></div>
-   <div class="minimal-track-item"><span>Protéines</span><strong id="s-protein">0 <small>/ 150 g</small></strong></div>
-   <div class="minimal-track-item"><span>Séances · 7 jours</span><strong id="s-sessions">0 <small>séance(s)</small></strong></div>
-  </div>
-  <div class="minimal-links"><button onclick="go('nutrition')"><span>＋</span><b>Ajouter un repas</b><i>↗</i></button><button onclick="go('progress')"><span>＋</span><b>Noter mon poids</b><i>↗</i></button><button onclick="go('recovery')"><span>＋</span><b>Suivre ma récupération</b><i>↗</i></button></div>
+ <div class="dash-overview-head"><div><span class="dash-index">02 — LIVE OVERVIEW</span><h3>TON TABLEAU DE BORD<span>.</span></h3></div><button class="dash-link" onclick="go('progress')">TOUTE TA PROGRESSION ↗</button></div>
+ <div class="dash-metrics">
+  <article class="dash-metric metric-primary"><div class="metric-label">APPORT ÉNERGÉTIQUE <span>01</span></div><div class="metric-number" id="s-kcal">0 <small>/ 2 500 kcal</small></div><div class="metric-bottom"><div class="metric-bar"><i id="home-cal-bar"></i></div><span>OBJECTIF JOURNALIER</span></div><div class="metric-ghost">KCAL</div></article>
+  <article class="dash-metric"><div class="metric-label">PROTÉINES <span>02</span></div><div class="metric-number" id="s-protein">0 <small>/ 150 g</small></div><div class="metric-bottom"><span>CONSTRUCTION MUSCULAIRE</span><b>↗</b></div><div class="metric-ghost">PRO</div></article>
+  <article class="dash-metric"><div class="metric-label">SESSIONS / 7 JOURS <span>03</span></div><div class="metric-number" id="s-sessions">0 <small>séance(s)</small></div><div class="metric-bottom"><span>LA RÉGULARITÉ PAIE</span><b>↗</b></div><div class="metric-ghost">GO</div></article>
+ </div>
+ <div class="dash-lower">
+  <div class="dash-week-panel"><div class="dash-panel-head"><div><span class="dash-index">03 — THE PROCESS</span><h3>RESTER DANS LE RYTHME.</h3></div><span class="dash-chip"><span class="live-dot"></span> EN COURS</span></div><div class="dash-weekline"><div class="week-orbit">7<span>JOURS</span></div><p>La progression n'est pas linéaire.<br><b>La constance fait la différence.</b></p></div><div class="dash-shortcuts"><button onclick="go('nutrition')"><span>＋</span> AJOUTER UN REPAS <b>↗</b></button><button onclick="go('progress')"><span>＋</span> NOTER MON POIDS <b>↗</b></button><button onclick="go('recovery')"><span>＋</span> CHECK-IN RÉCUPÉRATION <b>↗</b></button></div></div>
+  <div class="dash-side-note"><div class="dash-note-mark">M.</div><span class="dash-index">THE MYBULK MINDSET</span><blockquote>« La motivation te lance.<br><i>La discipline te construit.</i> »</blockquote><div class="dash-note-foot">TRAIN SMART. STAY CONSISTENT.</div></div>
  </div>
  <div hidden><span id="s-weight"></span><span id="s-kcal-foot"></span><span id="home-kcal"></span><span id="cal-percent"></span><span id="home-p"></span><span id="home-pbar"></span><span id="home-c"></span><span id="home-cbar"></span><span id="home-f"></span><span id="home-fbar"></span><span id="home-habits"></span><span id="habit-count"></span><span id="week-strip"></span></div>
 </section>
@@ -444,4 +559,20 @@ if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.ser
  const style=document.createElement('style');style.textContent='@keyframes ripple{to{transform:translate(-50%,-50%) scale(24);opacity:0}}';document.head.appendChild(style);
 })();
 
+
+// Micro-interactions: scroll reveals, animated progress, pointer parallax.
+(function(){
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const targets='.dash-metric,.dash-week-panel,.dash-side-note,.card,.stat,.workout-card,.nutrition-photo,.section-head';
+ const observe=()=>{
+  if(reduce)return;
+  const io=new IntersectionObserver(items=>items.forEach(x=>{if(x.isIntersecting){x.target.classList.add('motion-in');io.unobserve(x.target)}}),{threshold:.12});
+  document.querySelectorAll(targets+':not(.motion-watch)').forEach(el=>{el.classList.add('motion-watch');io.observe(el)});
+ };
+ const style=document.createElement('style');
+ style.textContent='.motion-watch{opacity:0;transform:translateY(22px) scale(.99);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)}.motion-watch.motion-in{opacity:1;transform:none}.dash-hero-copy{animation:dashEnter .85s .1s both}.dash-hero-art{animation:dashEnter 1s .25s both}@keyframes dashEnter{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}';
+ document.head.appendChild(style);observe();
+ new MutationObserver(observe).observe(document.querySelector('main'),{childList:true,subtree:true});
+ if(!reduce){const hero=document.querySelector('.dash-hero');hero?.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;const art=hero.querySelector('.dash-hero-art');if(art)art.style.transform='translate('+x*9+'px,'+y*7+'px)'});hero?.addEventListener('pointerleave',()=>{const art=hero.querySelector('.dash-hero-art');if(art)art.style.transform=''})}
+})();
 </script></body></html>
