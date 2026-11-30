@@ -229,6 +229,50 @@ body{background:#11100f;color:var(--text);letter-spacing:-.01em}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 
+
+/* MYBULK — minimal product interface */
+:root{--bg:#100f0e;--panel:#191715;--panel2:#211d1a;--line:#302823;--muted:#a99b91;--text:#f5eee8;--lime:#d5a07b;--lime2:#bd8662;--side:208px}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif}
+.sidebar{background:#141210;border-color:#2b241f}
+.brand{padding-bottom:48px}.nav{gap:8px}.nav button{padding:13px 14px;border-radius:12px;color:#a99b91}.nav button.active{background:#d5a07b19;color:#e7b995}
+.main{max-width:1300px;padding:38px clamp(22px,6vw,88px) 70px}
+.topbar{margin-bottom:34px}.topbar h1{font-size:20px}
+#page-home .minimal-welcome{margin:0 0 30px}
+.minimal-welcome h2{font:600 clamp(38px,5vw,58px)/.99 'Space Grotesk';letter-spacing:-2.7px;margin:15px 0 12px}
+.minimal-welcome h2 span{color:#d5a07b}
+.minimal-welcome p{font-size:13px;color:var(--muted);margin:0}
+.minimal-hero{min-height:350px;border:1px solid #574033;border-radius:24px;overflow:hidden;position:relative;display:flex;align-items:center;background:#211a16}
+.minimal-hero-bg{position:absolute;inset:0;background:linear-gradient(90deg,#100e0deF 0%,#17110dc9 48%,#17110d22 100%),url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1800&q=85') center 44%/cover;transform:scale(1.01);transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.minimal-hero:hover .minimal-hero-bg{transform:scale(1.045)}
+.minimal-hero-content{position:relative;z-index:1;padding:40px;max-width:540px}
+.minimal-hero .tag{display:inline-flex;border:1px solid #d5a07b55;background:#d5a07b1c;color:#e8bd9e;border-radius:30px;padding:7px 11px;font-size:9px;letter-spacing:1.3px}
+.minimal-hero h3{font:600 clamp(32px,4vw,46px)/1.04 'Space Grotesk';letter-spacing:-1.7px;margin:20px 0 10px}
+.minimal-hero p{color:#d0c2b8;font-size:13px;margin:0 0 24px}
+.minimal-hero .btn-primary{padding:14px 19px;border-radius:12px}
+.minimal-bottom{max-width:850px;margin:42px auto 0}
+.minimal-section-title{display:flex;align-items:end;justify-content:space-between;margin-bottom:16px}
+.minimal-section-title h3{font:600 22px 'Space Grotesk';margin:6px 0 0;letter-spacing:-.5px}
+.minimal-tracker{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:0;background:#191715;border:1px solid #302823;border-radius:17px;padding:20px}
+.minimal-track-item{padding:0 18px;border-right:1px solid #352b25}
+.minimal-track-item:first-child{padding-left:0}.minimal-track-item:last-child{border:0}
+.minimal-track-item>span{font-size:11px;color:var(--muted);display:block;margin-bottom:12px}
+.minimal-track-item strong{font:600 21px 'Space Grotesk'}
+.minimal-track-item strong small{font:400 10px 'DM Sans';color:var(--muted)}
+.minimal-track-item .progress-track{margin-top:12px;height:4px}
+.minimal-links{display:flex;gap:10px;margin-top:13px}
+.minimal-links button{flex:1;display:flex;align-items:center;gap:9px;background:transparent;border:1px solid #302823;border-radius:13px;color:var(--text);padding:14px;text-align:left;transition:all .25s ease}
+.minimal-links button:hover{background:#211b17;border-color:#9a7054;transform:translateY(-2px)}
+.minimal-links button span{color:#d5a07b;font-size:18px}.minimal-links button b{font-size:11px;font-weight:600}.minimal-links button i{font-style:normal;color:#a88a76;margin-left:auto}
+#page-home .section-head,#page-home .stats,#page-home .grid,#page-home .card,#page-home .quick-actions{display:none}
+.page.active{animation:pageEnter .35s ease both}
+.card,.stat,.workout-card{background:#191715;border-color:#302823;box-shadow:none}
+.btn-primary{background:#d5a07b;color:#211711;border-radius:11px;transition:transform .2s ease,background .2s ease}
+.btn-primary:hover{background:#e4b28e;transform:translateY(-2px)}
+.field{background:#141210;border-color:#392f28}
+@media(max-width:800px){:root{--side:0px}.sidebar{height:70px;padding:5px 8px calc(5px + env(safe-area-inset-bottom));background:#171412f2;backdrop-filter:blur(18px)}.nav{display:flex;justify-content:space-around;gap:2px}.nav button{padding:7px 3px;gap:4px;font-size:9px}.nav .ico{font-size:17px}.main{margin:0;padding:22px 16px 96px}.topbar{margin-bottom:25px}.minimal-welcome{margin-bottom:22px!important}.minimal-welcome h2{font-size:40px}.minimal-hero{min-height:300px;border-radius:19px}.minimal-hero-content{padding:25px}.minimal-hero h3{font-size:35px}.minimal-bottom{margin-top:30px}.minimal-tracker{padding:15px 12px;grid-template-columns:1.2fr 1fr 1fr}.minimal-track-item{padding:0 9px}.minimal-track-item strong{font-size:17px}.minimal-track-item strong small{font-size:9px}.minimal-links{display:grid;grid-template-columns:1fr}.minimal-links button{padding:13px}}
+@media(max-width:390px){.minimal-track-item strong{font-size:15px}.minimal-track-item>span{font-size:10px}.minimal-track-item{padding:0 6px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
 </style></head>
 <body><div class="app">
 <aside class="sidebar">
@@ -247,20 +291,21 @@ body{background:#11100f;color:var(--text);letter-spacing:-.01em}
 <main class="main">
 <header class="topbar"><div><div class="eyebrow" id="top-eyebrow">TON ESPACE DE PERFORMANCE</div><h1 id="top-title">Vue d'ensemble</h1></div><div class="top-actions"><div class="date-pill" id="today-date"></div><button class="icon-btn" title="Réglages" onclick="go('settings')">⚙</button></div></header>
 <section class="page active" id="page-home">
- <div class="welcome-row"><div><div class="eyebrow">ESPACE PERSONNEL</div><h2>On avance.<br><span>Un jour à la fois.</span></h2><p class="welcome-date" id="welcome-date">Ton suivi, sans bruit.</p></div><button class="btn-primary welcome-cta" onclick="go('training')">Commencer <span>↗</span></button></div>
- <div class="hero hero-clean"><div class="hero-copy"><span class="tag">MYBULK · TON RYTHME</span><h2>La constance<br>fait la différence.</h2><p>Entraîne-toi. Récupère. Recommence.</p><button class="btn-primary" onclick="go('training')">Lancer une séance <span>↗</span></button></div></div>
- <div class="section-head compact-head"><div><h2>Ton aperçu</h2><p>Les essentiels, rien de plus.</p></div></div>
- <span id="s-weight" hidden></span><div class="grid stats home-stats">
-  <div class="stat"><div class="stat-top"><span>Calories</span><span class="stat-icon">◉</span></div><div class="stat-value" id="s-kcal">0 <small>/ 2 500 kcal</small></div><div class="stat-foot" id="s-kcal-foot">Aujourd'hui</div></div>
-  <div class="stat"><div class="stat-top"><span>Protéines</span><span class="stat-icon">⬡</span></div><div class="stat-value" id="s-protein">0 <small>/ 150 g</small></div><div class="stat-foot">Aujourd'hui</div></div>
-  <div class="stat"><div class="stat-top"><span>Séances · 7 jours</span><span class="stat-icon">◈</span></div><div class="stat-value" id="s-sessions">0 <small>séance(s)</small></div><div class="stat-foot">Ta régularité</div></div>
+ <div class="minimal-welcome"><div class="eyebrow">MYBULK / ESPACE PERSONNEL</div><h2>Moins de bruit.<br><span>Plus de progrès.</span></h2><p id="welcome-date">Ton parcours, à ton rythme.</p></div>
+ <div class="minimal-hero">
+  <div class="minimal-hero-bg"></div>
+  <div class="minimal-hero-content"><span class="tag">TA PROCHAINE ÉTAPE</span><h3>Le meilleur moment,<br>c’est maintenant.</h3><p>Une séance à la fois. Construis ta régularité.</p><button class="btn-primary" onclick="go('training')">Démarrer une séance <span>↗</span></button></div>
  </div>
- <div class="grid home-lower">
-  <div class="card home-nutrition"><div class="card-title"><div><h3>Nutrition du jour</h3><span>Ta progression vers ton objectif</span></div><button class="text-link" onclick="go('nutrition')">Détails ↗</button></div><div class="nutrition-number"><strong id="home-kcal">0</strong><span>kcal consommées</span><b id="cal-percent">0%</b></div><div class="progress-track"><i id="home-cal-bar" style="width:0%"></i></div><div class="macro-row"><div class="macro"><b id="home-p">0g</b><small>Protéines</small><div class="mini-track"><i id="home-pbar" style="width:0%"></i></div></div><div class="macro"><b id="home-c">0g</b><small>Glucides</small><div class="mini-track"><i id="home-cbar" style="width:0%"></i></div></div><div class="macro"><b id="home-f">0g</b><small>Lipides</small><div class="mini-track"><i id="home-fbar" style="width:0%"></i></div></div></div></div>
-  <div class="card home-routine"><div class="card-title"><div><h3>Petites victoires</h3><span id="habit-count">0/4</span></div><button class="text-link" onclick="go('recovery')">Tout voir ↗</button></div><div id="home-habits"></div></div>
+ <div class="minimal-bottom">
+  <div class="minimal-section-title"><div><span class="eyebrow">AUJOURD’HUI</span><h3>Ton suivi</h3></div><button class="text-link" onclick="go('progress')">Voir tout ↗</button></div>
+  <div class="minimal-tracker">
+   <div class="minimal-track-item"><span>Calories</span><strong id="s-kcal">0 <small>/ 2 500 kcal</small></strong><div class="progress-track"><i id="home-cal-bar" style="width:0%"></i></div></div>
+   <div class="minimal-track-item"><span>Protéines</span><strong id="s-protein">0 <small>/ 150 g</small></strong></div>
+   <div class="minimal-track-item"><span>Séances · 7 jours</span><strong id="s-sessions">0 <small>séance(s)</small></strong></div>
+  </div>
+  <div class="minimal-links"><button onclick="go('nutrition')"><span>＋</span><b>Ajouter un repas</b><i>↗</i></button><button onclick="go('progress')"><span>＋</span><b>Noter mon poids</b><i>↗</i></button><button onclick="go('recovery')"><span>＋</span><b>Suivre ma récupération</b><i>↗</i></button></div>
  </div>
- <div class="section-head"><div><h2>Cette semaine</h2><p>Chaque jour compte.</p></div><button class="text-link" onclick="go('progress')">Historique ↗</button></div>
- <div class="card"><div class="week" id="week-strip"></div></div>
+ <div hidden><span id="s-weight"></span><span id="s-kcal-foot"></span><span id="home-kcal"></span><span id="cal-percent"></span><span id="home-p"></span><span id="home-pbar"></span><span id="home-c"></span><span id="home-cbar"></span><span id="home-f"></span><span id="home-fbar"></span><span id="home-habits"></span><span id="habit-count"></span><span id="week-strip"></span></div>
 </section>
 <section class="page" id="page-training">
  <div class="page-intro"><div><h2>Entraînement</h2><p>Des séances structurées pour progresser intelligemment.</p></div><button class="btn-primary" onclick="openWorkout('full')">＋ Séance libre</button></div>
