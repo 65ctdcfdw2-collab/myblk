@@ -34,6 +34,17 @@
 #page-nutrition .food-emoji{width:48px;height:48px;font-size:24px;background:linear-gradient(145deg,#252d25,#151a20);border:1px solid #ffffff12}
 #page-nutrition .card{box-shadow:0 12px 35px #0002}
 @media(max-width:720px){.hero{background-position:58% center;min-height:280px}.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#080c0bdf,#080c0b55)}.workout-photo{height:145px}.workout-content{padding:0 15px 15px}}
+
+.nutrition-visuals{display:grid;grid-template-columns:1.45fr 1fr 1fr;gap:12px;margin:0 0 18px}
+.nutrition-photo{height:150px;border-radius:17px;overflow:hidden;position:relative;background-size:cover;background-position:center;display:flex;flex-direction:column;justify-content:flex-end;padding:16px;border:1px solid #ffffff18;box-shadow:inset 0 -80px 65px -40px #000c}
+.nutrition-photo:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#080b0be8,transparent 75%)}
+.nutrition-photo span,.nutrition-photo b{position:relative;z-index:1}
+.nutrition-photo span{font-size:9px;letter-spacing:1.5px;color:var(--lime);font-weight:800}
+.nutrition-photo b{font:600 17px 'Space Grotesk';margin-top:5px}
+.nutrition-photo-main{background-image:url('https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=1100&q=85')}
+.nutrition-photo-side{background-image:url('https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=900&q=85')}
+.nutrition-photo-third{background-image:url('https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=900&q=85')}
+@media(max-width:720px){.nutrition-visuals{grid-template-columns:1fr 1fr;gap:8px}.nutrition-photo{height:125px;padding:12px}.nutrition-photo-main{grid-column:1/-1;height:155px}.nutrition-photo b{font-size:14px}}
 </style></head>
 <body><div class="app">
 <aside class="sidebar">
@@ -77,7 +88,7 @@
  <div class="section-head"><div><h2>Historique des séances</h2><p>Tes efforts enregistrés.</p></div></div><div class="card"><div id="session-history" class="record-list"><div class="empty">Aucune séance enregistrée pour le moment.</div></div></div>
 </section>
 <section class="page" id="page-nutrition">
- <div class="page-intro"><div><h2>Nutrition</h2><p>Alimente tes objectifs, repas après repas.</p></div><button class="btn-primary" onclick="document.getElementById('meal-name').focus()">＋ Ajouter un aliment</button></div>
+ <div class="page-intro"><div><h2>Nutrition</h2><p>Alimente tes objectifs, repas après repas.</p></div><button class="btn-primary" onclick="document.getElementById('meal-name').focus()">＋ Ajouter un aliment</button></div><div class="nutrition-visuals"><div class="nutrition-photo nutrition-photo-main"><span>ÉQUILIBRE</span><b>Mange pour performer.</b></div><div class="nutrition-photo nutrition-photo-side"><span>RÉCUPÉRATION</span><b>Chaque repas compte.</b></div><div class="nutrition-photo nutrition-photo-third"><span>RÉGULARITÉ</span><b>Construis tes habitudes.</b></div></div>
  <div class="grid two-col">
   <div class="card"><div class="card-title"><h3>Résumé alimentaire</h3><input class="field" type="date" id="nutrition-view-date" style="max-width:155px"></div><div style="display:flex;align-items:baseline;gap:8px"><strong id="n-kcal" style="font:600 34px 'Space Grotesk'">0</strong><span style="color:var(--muted)">/ <span id="n-target">2 500</span> kcal</span></div><div class="progress-track" style="height:9px;margin:13px 0 18px"><i id="n-bar" style="width:0%"></i></div><div class="macro-row"><div class="macro"><b id="n-p">0g</b><small>Protéines</small><div class="mini-track"><i id="n-pbar"></i></div></div><div class="macro"><b id="n-c">0g</b><small>Glucides</small><div class="mini-track"><i id="n-cbar" style="background:var(--orange)"></i></div></div><div class="macro"><b id="n-f">0g</b><small>Lipides</small><div class="mini-track"><i id="n-fbar" style="background:var(--pink)"></i></div></div></div></div>
   <div class="card"><div class="card-title"><h3>Ajouter un aliment</h3><span>Entrée personnalisée</span></div><form id="meal-form" class="form-stack"><label class="eyebrow">Date du repas</label><input class="field" type="date" id="meal-date" required><input class="field" id="meal-name" placeholder="Nom de l'aliment / repas" required><div class="form-row"><input class="field" id="meal-kcal" type="number" min="0" placeholder="Calories" required><input class="field" id="meal-protein" type="number" min="0" placeholder="Protéines (g)"></div><div class="form-row"><input class="field" id="meal-carbs" type="number" min="0" placeholder="Glucides (g)"><input class="field" id="meal-fat" type="number" min="0" placeholder="Lipides (g)"></div><select class="field" id="meal-type"><option>Petit-déjeuner</option><option>Déjeuner</option><option>Collation</option><option>Dîner</option></select><button class="btn-primary">Ajouter à ma journée</button></form></div>
