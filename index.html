@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0b0d12"><meta name="description" content="MyBulk — ton espace de performance et de progression.">
+<meta name="theme-color" content="#11100f"><meta name="description" content="MyBulk — ton espace de performance et de progression.">
 <link rel="manifest" href="./manifest.json"><link rel="icon" href="./icon.svg">
 <title>MyBulk — Performance, chaque jour</title>
 <style>
@@ -166,6 +166,69 @@ html{scroll-behavior:smooth}
  *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
 
+
+/* MYBULK REDESIGN — interface recentrée, calme et mobile-first */
+:root{--bg:#11100f;--panel:#1b1917;--panel2:#24201d;--line:#332c27;--muted:#a99c92;--text:#f4eee8;--lime:#d7a17a;--lime2:#c58c67;--radius:22px;--side:220px}
+body{background:#11100f;color:var(--text);letter-spacing:-.01em}
+.sidebar{background:#151311;border-color:#2c2622;padding:28px 14px}
+.brand{font-size:21px;padding-bottom:42px}.brand-mark{border-radius:12px}
+.nav-label{color:#766b63;font-size:9px}.nav{gap:7px}.nav button{padding:13px 14px;border-radius:13px;color:#a99c92}.nav button.active{background:#d7a17a19;color:#edc4a7}
+.main{padding:34px clamp(22px,5vw,72px) 70px;max-width:1500px}
+.topbar{margin-bottom:24px}.topbar h1{font-size:22px}.eyebrow{color:#a08f83;font-size:10px;letter-spacing:1.7px}
+.page.active{animation:pageEnter .35s cubic-bezier(.2,.75,.25,1)}
+.welcome-row{display:flex;justify-content:space-between;align-items:end;margin:0 0 23px}
+.welcome-row h2{font:600 clamp(30px,4vw,46px)/1.03 'Space Grotesk';letter-spacing:-2px;margin:10px 0 8px}
+.welcome-row h2 span{color:#d7a17a}.welcome-date{color:var(--muted);margin:0;font-size:13px}
+.welcome-cta{min-width:148px;padding:14px 18px}
+.hero-clean{min-height:265px;padding:34px 38px;display:flex;align-items:center;background-image:linear-gradient(90deg,#15110feF 0%,#191411c9 45%,#19141122 100%),url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1800&q=85');background-position:center 44%;background-size:cover;border:1px solid #554033;box-shadow:0 22px 55px #0004}
+.hero-clean:after{display:none}.hero-copy{position:relative;z-index:1}.hero-clean h2{font-size:clamp(30px,4vw,43px);margin:18px 0 8px;line-height:1.03;letter-spacing:-1.6px}.hero-clean p{font-size:13px;color:#d2c4ba;margin:0 0 20px}.hero-clean .tag{background:#d7a17a20;color:#e5b996;border-color:#d7a17a55}
+.btn-primary{background:#d7a17a;color:#211711;border-radius:12px;box-shadow:none;font-weight:700;padding:12px 17px;transition:transform .2s ease,background .2s ease,box-shadow .2s ease}
+.btn-primary:hover{background:#e4b28e;transform:translateY(-2px);box-shadow:0 9px 25px #d7a17a26}
+.btn-secondary{border-radius:12px}
+.compact-head{margin:26px 0 12px}.section-head h2{font-size:17px}.section-head p{font-size:11px}
+.home-stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0}
+.stat{min-height:0;padding:17px 18px;background:#1b1917;border-color:#332c27;border-radius:16px}
+.stat-top{font-size:11px;color:#b2a59b}.stat-value{font-size:26px;margin:14px 0 4px}.stat-foot{font-size:10px;color:#b88d70}
+.home-lower{grid-template-columns:1.15fr .85fr;gap:13px;margin-top:13px}
+.home-lower .card{padding:20px;border-radius:17px}.card-title{margin-bottom:18px}.card-title h3{font-size:15px}.card-title span{font-size:10px}
+.nutrition-number{display:flex;align-items:baseline;gap:9px;margin:3px 0 13px}.nutrition-number strong{font:600 34px 'Space Grotesk'}.nutrition-number span{font-size:11px;color:var(--muted)}.nutrition-number b{margin-left:auto;font-size:12px;color:#e1b08e}
+.progress-track{background:#38302a;height:7px}.progress-track i,.mini-track i{background:#d7a17a;transition:width .7s cubic-bezier(.2,.75,.25,1)}
+.macro-row{gap:8px;margin-top:15px}.macro{padding:10px;background:#25211e}.macro b{font-size:15px}.macro small{font-size:9px;color:#b3a69c}.macro .mini-track{background:#403731}
+.home-routine .habit{padding:10px 0}.home-routine .habit label{font-size:11px}.home-routine .habit small{font-size:9px}
+.week{gap:5px}.day{padding:9px 1px}.day b{width:29px;height:29px}
+.card,.stat,.workout-card,.quick,.quote-card{box-shadow:none}
+.workout-card{background:#1b1917;border-color:#332c27;border-radius:18px}
+.workout-card:hover{transform:translateY(-3px);border-color:#a77a5d;box-shadow:0 16px 35px #0004}
+.workout-photo{height:175px}.workout-content{padding:0 19px 19px}
+.field{background:#141210;border-color:#39302a;border-radius:11px;padding:13px;color:#f4eee8}
+.page-intro{margin:4px 0 20px}.page-intro h2{font-size:27px;letter-spacing:-1px}.page-intro p{font-size:12px}
+.tabs{gap:8px}.tab{background:#1b1917;border-color:#38302a;border-radius:11px;padding:10px 15px}.tab.active{background:#d7a17a1c;color:#e8b895;border-color:#8f674e}
+.nutrition-visuals{display:none}
+#page-nutrition>.grid.stats{display:none}
+#page-training>.section-head:has(+.card){margin-top:28px}
+#page-recovery>.section-head:has(+.grid.workout-grid),#page-recovery>.grid.workout-grid{display:none}
+#page-training>#session-history{display:none}
+#page-training>.section-head:has(+.card #session-history){display:none}
+#page-training>.section-head:has(+.card #session-history)+.card{display:none}
+#page-progress>.grid.stats{margin-top:20px}
+.coach-box{background:linear-gradient(120deg,#30231c,#1b1917 70%);border-color:#5b4030}
+.bubble{border-radius:15px}.bubble.user{background:#d7a17a22;color:#f0c7a7}
+.toast{background:#e8c4a8;color:#211711;border-radius:12px}
+@media(max-width:900px){.main{padding-left:24px;padding-right:24px}.home-lower{grid-template-columns:1fr}.sidebar{width:190px}:root{--side:190px}}
+@media(max-width:720px){
+ :root{--side:0px}.sidebar{height:72px;padding:5px 8px calc(5px + env(safe-area-inset-bottom));background:#171412ed;border-top:1px solid #352b25;backdrop-filter:blur(18px)}
+ .nav{justify-content:space-around}.nav button{padding:7px 3px;gap:4px;font-size:9px}.nav .ico{font-size:18px}
+ .main{margin:0;padding:20px 15px 100px}.topbar{margin-bottom:19px}.topbar h1{font-size:20px}
+ .welcome-row{align-items:center;margin-bottom:17px}.welcome-row h2{font-size:34px}.welcome-date{font-size:11px}.welcome-cta{min-width:0;padding:11px 13px;font-size:11px}
+ .hero-clean{min-height:235px;padding:24px 22px;background-position:58% center}.hero-clean h2{font-size:34px}
+ .home-stats{gap:8px}.stat{padding:12px 10px;border-radius:13px}.stat-top{font-size:9px}.stat-icon{display:none}.stat-value{font-size:19px;margin:12px 0 3px}.stat-value small{font-size:9px}.stat-foot{font-size:9px}
+ .home-lower{gap:10px;margin-top:10px}.home-lower .card{padding:15px}.nutrition-number strong{font-size:29px}
+ .section-head{margin-top:22px}.week{gap:2px}.day{font-size:9px}.day b{width:27px;height:27px;font-size:11px}
+ .page-intro h2{font-size:23px}.page-intro p{font-size:11px}
+ .workout-photo{height:150px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
 </style></head>
 <body><div class="app">
 <aside class="sidebar">
@@ -184,21 +247,20 @@ html{scroll-behavior:smooth}
 <main class="main">
 <header class="topbar"><div><div class="eyebrow" id="top-eyebrow">TON ESPACE DE PERFORMANCE</div><h1 id="top-title">Vue d'ensemble</h1></div><div class="top-actions"><div class="date-pill" id="today-date"></div><button class="icon-btn" title="Réglages" onclick="go('settings')">⚙</button></div></header>
 <section class="page active" id="page-home">
- <div class="grid hero-grid"><div class="hero"><span class="tag">● TON RENDEZ-VOUS AVEC TOI-MÊME</span><h2>Chaque séance te rapproche de ta meilleure version.</h2><p>Construis ta régularité. Mesure tes progrès. Fais de chaque journée une victoire.</p><button class="btn-primary" onclick="go('training')">Lancer mon entraînement ↗</button><button class="btn-secondary" onclick="go('progress')">Voir mes progrès</button></div><div class="quote-card"><div><div class="quote-mark">“</div><p>La discipline, c'est choisir entre ce que tu veux maintenant et ce que tu veux vraiment.</p></div><small>RAPPEL DU JOUR · MYBULK</small></div></div>
- <div class="grid stats">
-  <div class="stat"><div class="stat-top"><span>Calories consommées</span><span class="stat-icon">◉</span></div><div class="stat-value" id="s-kcal">0 <small>/ 2 500 kcal</small></div><div class="stat-foot" id="s-kcal-foot">Commence à enregistrer tes repas</div></div>
-  <div class="stat"><div class="stat-top"><span>Protéines</span><span class="stat-icon">⬡</span></div><div class="stat-value" id="s-protein">0 <small>/ 150 g</small></div><div class="stat-foot">Carburant de ta progression</div></div>
-  <div class="stat"><div class="stat-top"><span>Séances cette semaine</span><span class="stat-icon">◈</span></div><div class="stat-value" id="s-sessions">0 <small>séance(s)</small></div><div class="stat-foot">La régularité fait la différence</div></div>
-  <div class="stat"><div class="stat-top"><span>Poids actuel</span><span class="stat-icon">↗</span></div><div class="stat-value" id="s-weight">— <small>kg</small></div><div class="stat-foot">Suivi de ton évolution</div></div>
+ <div class="welcome-row"><div><div class="eyebrow">ESPACE PERSONNEL</div><h2>On avance.<br><span>Un jour à la fois.</span></h2><p class="welcome-date" id="welcome-date">Ton suivi, sans bruit.</p></div><button class="btn-primary welcome-cta" onclick="go('training')">Commencer <span>↗</span></button></div>
+ <div class="hero hero-clean"><div class="hero-copy"><span class="tag">MYBULK · TON RYTHME</span><h2>La constance<br>fait la différence.</h2><p>Entraîne-toi. Récupère. Recommence.</p><button class="btn-primary" onclick="go('training')">Lancer une séance <span>↗</span></button></div></div>
+ <div class="section-head compact-head"><div><h2>Ton aperçu</h2><p>Les essentiels, rien de plus.</p></div></div>
+ <div class="grid stats home-stats">
+  <div class="stat"><div class="stat-top"><span>Calories</span><span class="stat-icon">◉</span></div><div class="stat-value" id="s-kcal">0 <small>/ 2 500 kcal</small></div><div class="stat-foot" id="s-kcal-foot">Aujourd'hui</div></div>
+  <div class="stat"><div class="stat-top"><span>Protéines</span><span class="stat-icon">⬡</span></div><div class="stat-value" id="s-protein">0 <small>/ 150 g</small></div><div class="stat-foot">Aujourd'hui</div></div>
+  <div class="stat"><div class="stat-top"><span>Séances · 7 jours</span><span class="stat-icon">◈</span></div><div class="stat-value" id="s-sessions">0 <small>séance(s)</small></div><div class="stat-foot">Ta régularité</div></div>
  </div>
- <div class="section-head"><div><h2>Ta semaine</h2><p>Un jour à la fois, un objectif à la fois.</p></div><button class="text-link" onclick="go('progress')">Mon historique →</button></div>
+ <div class="grid home-lower">
+  <div class="card home-nutrition"><div class="card-title"><div><h3>Nutrition du jour</h3><span>Ta progression vers ton objectif</span></div><button class="text-link" onclick="go('nutrition')">Détails ↗</button></div><div class="nutrition-number"><strong id="home-kcal">0</strong><span>kcal consommées</span><b id="cal-percent">0%</b></div><div class="progress-track"><i id="home-cal-bar" style="width:0%"></i></div><div class="macro-row"><div class="macro"><b id="home-p">0g</b><small>Protéines</small><div class="mini-track"><i id="home-pbar" style="width:0%"></i></div></div><div class="macro"><b id="home-c">0g</b><small>Glucides</small><div class="mini-track"><i id="home-cbar" style="width:0%"></i></div></div><div class="macro"><b id="home-f">0g</b><small>Lipides</small><div class="mini-track"><i id="home-fbar" style="width:0%"></i></div></div></div></div>
+  <div class="card home-routine"><div class="card-title"><div><h3>Petites victoires</h3><span id="habit-count">0/4</span></div><button class="text-link" onclick="go('recovery')">Tout voir ↗</button></div><div id="home-habits"></div></div>
+ </div>
+ <div class="section-head"><div><h2>Cette semaine</h2><p>Chaque jour compte.</p></div><button class="text-link" onclick="go('progress')">Historique ↗</button></div>
  <div class="card"><div class="week" id="week-strip"></div></div>
- <div class="grid two-col">
-  <div><div class="section-head"><div><h2>Objectif nutrition</h2><p>Ton équilibre du jour</p></div><button class="text-link" onclick="go('nutrition')">Détails →</button></div><div class="card"><div class="card-title"><h3>Apports énergétiques</h3><span id="cal-percent">0%</span></div><div style="display:flex;align-items:baseline;gap:7px"><strong style="font:600 30px 'Space Grotesk'" id="home-kcal">0</strong><span style="color:var(--muted);font-size:11px">kcal consommées</span></div><div class="progress-track"><i id="home-cal-bar" style="width:0%"></i></div><div class="macro-row"><div class="macro"><b id="home-p">0g</b><small>Protéines</small><div class="mini-track"><i id="home-pbar" style="width:0%"></i></div></div><div class="macro"><b id="home-c">0g</b><small>Glucides</small><div class="mini-track"><i id="home-cbar" style="width:0%;background:var(--orange)"></i></div></div><div class="macro"><b id="home-f">0g</b><small>Lipides</small><div class="mini-track"><i id="home-fbar" style="width:0%;background:var(--pink)"></i></div></div></div></div></div>
-  <div><div class="section-head"><div><h2>Mes habitudes</h2><p>Les petites actions créent les grands résultats.</p></div><button class="text-link" onclick="go('recovery')">Tout voir →</button></div><div class="card"><div class="card-title"><h3>Checklist quotidienne</h3><span id="habit-count">0/4</span></div><div id="home-habits"></div></div></div>
- </div>
- <div class="section-head"><div><h2>Accès rapides</h2><p>Tout ce qu'il te faut, au même endroit.</p></div></div>
- <div class="quick-actions"><button class="quick" onclick="go('training')"><span>🏋️</span><b>Enregistrer une séance</b><small>Force & hypertrophie</small></button><button class="quick" onclick="go('nutrition')"><span>🥗</span><b>Ajouter un repas</b><small>Suivre tes macros</small></button><button class="quick" onclick="go('progress')"><span>⚖️</span><b>Noter mon poids</b><small>Suivre l'évolution</small></button><button class="quick" onclick="go('recovery')"><span>💧</span><b>Suivre mon hydratation</b><small>Prendre soin de toi</small></button></div>
 </section>
 <section class="page" id="page-training">
  <div class="page-intro"><div><h2>Entraînement</h2><p>Des séances structurées pour progresser intelligemment.</p></div><button class="btn-primary" onclick="openWorkout('full')">＋ Séance libre</button></div>
