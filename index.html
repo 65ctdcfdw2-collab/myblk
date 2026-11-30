@@ -407,6 +407,11 @@ input,select,textarea{font-size:16px!important;max-width:100%}
 @media(max-width:900px){.planner-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.weekly-plan-output{grid-template-columns:1fr 1fr}}
 @media(max-width:620px){.weekly-planner{padding:15px}.planner-controls{grid-template-columns:1fr}.planner-controls button{width:100%}.weekly-plan-output,.shopping-list{grid-template-columns:1fr}.plan-meal{flex-wrap:wrap}.plan-meal button{margin-left:auto}.shopping-item{font-size:12px}}
 @media print{body *{visibility:hidden!important}.weekly-shopping,.weekly-shopping *{visibility:visible!important}.weekly-shopping{position:absolute;left:0;top:0;width:100%;background:white;color:black}.shopping-item{background:white;border:1px solid #ccc;color:black}.shopping-item small,.planner-note{color:#444}}
+
+/* Planner detailed preferences and per-meal swaps */
+.planner-preferences{grid-template-columns:repeat(3,minmax(0,1fr))}.planner-preferences label{min-width:0}.planner-count{font-size:12px;color:var(--lime);margin:12px 0}.plan-meal-info{flex:1;min-width:115px}.plan-meal-info small:first-child{color:var(--lime);text-transform:uppercase;letter-spacing:.6px;font-size:9px}.plan-meal-info b{display:block;font-size:12px;margin:3px 0}.plan-swap{width:min(180px,100%);min-width:0;padding:8px;font-size:11px!important}
+@media(max-width:900px){.planner-preferences{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.planner-preferences{grid-template-columns:1fr}.plan-meal{align-items:flex-start;flex-wrap:wrap}.plan-meal-info{flex:1 1 calc(100% - 50px)}.plan-swap{flex:1 1 100%;width:100%;min-height:42px}.plan-meal button{min-height:40px}}
 </style></head>
 <body><div class="app">
 <aside class="sidebar">
@@ -465,12 +470,18 @@ input,select,textarea{font-size:16px!important;max-width:100%}
  <div class="recipe-grid" id="recipe-grid"></div>
  <section class="card weekly-planner" id="weekly-planner">
   <div class="section-head"><div><span class="eyebrow">PLANIFICATEUR HEBDOMADAIRE</span><h2>Organise ta semaine</h2><p>Choisis ton objectif et le nombre de repas à planifier. MyBulk répartit les recettes et prépare ta liste de courses.</p></div></div>
-  <div class="planner-controls">
+  <div class="planner-controls planner-preferences">
    <label>Mon objectif<select class="field" id="plan-goal"><option value="prise">Prise de masse</option><option value="seche">Sèche / perte de graisse</option><option value="equilibre">Équilibre & habitudes</option><option value="hormonal">Équilibre alimentaire & soutien de la santé hormonale</option></select></label>
-   <label>Repas à planifier cette semaine<select class="field" id="plan-count"><option>5</option><option>7</option><option selected>10</option><option>12</option><option>14</option><option>18</option><option>21</option></select></label>
    <label>Nombre de personnes<select class="field" id="plan-people"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+   <label>Petits-déjeuners / semaine<input class="field" id="plan-breakfast" type="number" min="0" max="21" value="7"></label>
+   <label>Déjeuners / semaine<input class="field" id="plan-lunch" type="number" min="0" max="21" value="7"></label>
+   <label>Dîners / semaine<input class="field" id="plan-dinner" type="number" min="0" max="21" value="7"></label>
+   <label>Collations / snacks / semaine<input class="field" id="plan-snacks" type="number" min="0" max="42" value="7"></label>
+   <label>Ingrédients à éviter<input class="field" id="plan-avoid" placeholder="Ex. saumon, arachide, champignons"></label>
+   <label>Préférences / envies<input class="field" id="plan-prefer" placeholder="Ex. poulet, saumon, végétarien"></label>
    <button class="btn-primary" id="generate-week-plan" type="button">Créer mon planning ↗</button>
   </div>
+  <p class="planner-count" id="plan-count-summary">28 éléments à planifier par semaine.</p>
   <p class="planner-note">Le planning est une proposition pratique, pas une prescription médicale ni un calcul personnalisé des calories. L’option « santé hormonale » privilégie la variété et l’équilibre général : aucun aliment ni menu ne régule à lui seul les hormones. En cas de trouble hormonal diagnostiqué, adapte-le avec un professionnel de santé.</p>
   <div id="weekly-plan-output" class="weekly-plan-output"><div class="empty">Choisis tes préférences puis clique sur « Créer mon planning ».</div></div>
   <div id="weekly-shopping" class="weekly-shopping" hidden></div>
@@ -792,53 +803,49 @@ if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.ser
  if(!reduce){const hero=document.querySelector('.dash-hero');hero?.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;const art=hero.querySelector('.dash-hero-art');if(art)art.style.transform='translate('+x*9+'px,'+y*7+'px)'});hero?.addEventListener('pointerleave',()=>{const art=hero.querySelector('.dash-hero-art');if(art)art.style.transform=''})}
 })();
 
-/* Weekly meal planner */
+/* Weekly meal planner v2: meal counts, preferences and swaps */
 (function(){
- const $p=id=>document.getElementById(id);
- let currentPlan=[];
- const dayNames=['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche'];
- function recipeScore(r,goal){
-  let score=Math.random()*2;
-  if(goal==='prise') score+=r.p*0.9+(r.kcal>350?5:0);
-  else if(goal==='seche') score+=r.p*1.2-r.kcal/100;
-  else if(goal==='hormonal') score+=(r.type==='Déjeuner'||r.type==='Dîner'?5:0)+(r.f>10?2:0);
-  else score+=(r.type==='Déjeuner'||r.type==='Dîner'?4:2);
-  return score;
+ const el=id=>document.getElementById(id),days=['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche'];
+ let plan=[];
+ const fields={breakfast:'plan-breakfast',lunch:'plan-lunch',dinner:'plan-dinner',snack:'plan-snacks'};
+ const types={breakfast:'Petit-déjeuner',lunch:'Déjeuner',dinner:'Dîner',snack:'Collation'};
+ const typeNames={breakfast:'Petit-déjeuner',lunch:'Déjeuner',dinner:'Dîner',snack:'Snack'};
+ function prefs(){return {goal:el('plan-goal').value,people:+el('plan-people').value,avoid:el('plan-avoid').value.toLocaleLowerCase('fr').split(',').map(x=>x.trim()).filter(Boolean),prefer:el('plan-prefer').value.toLocaleLowerCase('fr').split(',').map(x=>x.trim()).filter(Boolean),counts:Object.fromEntries(Object.entries(fields).map(([k,id])=>[k,Math.max(0,Math.min(42,Number(el(id).value)||0))]))}}
+ function matches(r,terms){const text=(r.name+' '+r.desc+' '+r.ingredients.join(' ')).toLocaleLowerCase('fr');return terms.some(t=>text.includes(t))}
+ function candidates(kind,p){
+  let list=recipes.filter(r=>r.type===types[kind]&&!matches(r,p.avoid));
+  if(p.prefer.length){const preferred=list.filter(r=>matches(r,p.prefer));if(preferred.length)list=preferred.concat(list.filter(r=>!preferred.includes(r)))}
+  return list;
  }
+ function score(r,p){let n=Math.random()*3;if(p.goal==='prise')n+=r.p*.9+(r.kcal>350?4:0);if(p.goal==='seche')n+=r.p*1.1-r.kcal/120;if(p.goal==='hormonal')n+=(r.f>=10?2:0)+(r.type==='Déjeuner'||r.type==='Dîner'?2:0);if(p.goal==='equilibre')n+=r.type==='Déjeuner'||r.type==='Dîner'?3:1;if(p.prefer.length&&matches(r,p.prefer))n+=100;return n}
+ function updateSummary(){const p=prefs(),total=Object.values(p.counts).reduce((a,b)=>a+b,0);el('plan-count-summary').textContent=total+' éléments à planifier : '+Object.entries(p.counts).map(([k,v])=>v+' '+typeNames[k].toLowerCase()+(v>1?'s':'')).join(' · ')+'.';}
+ Object.values(fields).forEach(id=>el(id).addEventListener('input',updateSummary));updateSummary();
  function makePlan(){
-  const goal=$p('plan-goal').value,count=Number($p('plan-count').value),people=Number($p('plan-people').value);
-  const pool=[...recipes].sort((a,b)=>recipeScore(b,goal)-recipeScore(a,goal));
-  const used=new Set();currentPlan=[];
-  for(let i=0;i<count;i++){
-   let candidates=pool.filter(r=>!used.has(r.id));
-   if(!candidates.length){used.clear();candidates=pool}
-   const r=candidates[i%Math.min(candidates.length,Math.max(1,candidates.length))];used.add(r.id);
-   currentPlan.push({day:Math.floor(i*7/count),slot:i,recipe:r,people});
+  const p=prefs(),total=Object.values(p.counts).reduce((a,b)=>a+b,0);if(!total){el('weekly-plan-output').innerHTML='<div class="empty">Indique au moins un repas ou une collation à planifier.</div>';el('weekly-shopping').hidden=true;return}
+  plan=[];let seq=0;
+  for(const [kind,count] of Object.entries(p.counts)){
+   const list=candidates(kind,p).sort((a,b)=>score(b,p)-score(a,p));
+   if(!list.length){alert('Aucune recette disponible pour '+typeNames[kind]+(p.avoid.length?' avec ces ingrédients à éviter.':'')+' Modifie tes préférences ou tes exclusions.');return}
+   for(let i=0;i<count;i++){const recipe=list[i%list.length];plan.push({id:seq++,kind,day:Math.floor(i*7/Math.max(1,count)),recipe,people:p.people})}
   }
-  // Spread meals over the week, then render in chronological order.
-  currentPlan.sort((a,b)=>a.day-b.day);
-  renderPlan();
+  // Évite de placer toutes les collations ou tous les repas du même type le même jour.
+  plan.forEach((x,i)=>{if(x.kind==='snack')x.day=i%7});
+  plan.sort((a,b)=>a.day-b.day||Object.keys(fields).indexOf(a.kind)-Object.keys(fields).indexOf(b.kind));
+  render();
  }
- function renderPlan(){
-  const out=$p('weekly-plan-output');if(!out)return;
-  const groups=dayNames.map((name,d)=>({name,items:currentPlan.filter(x=>x.day===d)})).filter(g=>g.items.length);
-  out.innerHTML=groups.map(g=>'<div class="plan-day"><h3>'+g.name+'</h3>'+g.items.map(x=>'<article class="plan-meal"><span class="plan-emoji">'+x.recipe.emoji+'</span><div><b>'+x.recipe.name+'</b><small>'+x.recipe.type+' · '+x.recipe.time+' min · '+x.recipe.kcal+' kcal / pers.</small></div><button type="button" class="btn-secondary" data-plan-recipe="'+x.recipe.id+'">Voir recette</button></article>').join('')+'</div>').join('');
+ function render(){
+  const out=el('weekly-plan-output');
+  out.innerHTML=days.map((name,d)=>{const items=plan.filter(x=>x.day===d);return items.length?'<div class="plan-day"><h3>'+name+'</h3>'+items.map(x=>'<article class="plan-meal"><span class="plan-emoji">'+x.recipe.emoji+'</span><div class="plan-meal-info"><small>'+typeNames[x.kind]+'</small><b>'+x.recipe.name+'</b><small>'+x.recipe.time+' min · '+x.recipe.kcal+' kcal / personne</small></div><select class="field plan-swap" data-swap="'+x.id+'" aria-label="Remplacer '+x.recipe.name+'">'+candidates(x.kind,prefs()).map(r=>'<option value="'+r.id+'" '+(r.id===x.recipe.id?'selected':'')+'>'+r.name+'</option>').join('')+'</select><button type="button" class="btn-secondary" data-plan-recipe="'+x.recipe.id+'">Recette</button></article>').join('')+'</div>':''}).join('');
   renderShopping();
  }
  function renderShopping(){
-  const box=$p('weekly-shopping'),people=Number($p('plan-people').value);
-  const grouped=new Map();
-  currentPlan.forEach(x=>x.recipe.ingredients.forEach(ing=>{
-   const key=ing.trim().toLowerCase();
-   if(!grouped.has(key))grouped.set(key,{text:ing,count:0});
-   grouped.get(key).count++;
-  }));
-  const items=[...grouped.values()].sort((a,b)=>a.text.localeCompare(b.text,'fr'));
+  const box=el('weekly-shopping'),p=prefs(),items=new Map();
+  plan.forEach(x=>x.recipe.ingredients.forEach(ing=>{const key=ing.trim().toLocaleLowerCase('fr');if(!items.has(key))items.set(key,{text:ing,recipes:[]});items.get(key).recipes.push(x.recipe.name)}));
   box.hidden=false;
-  box.innerHTML='<div class="section-head"><div><span class="eyebrow">PRÊT POUR LES COURSES</span><h2>Ta liste de courses</h2><p>'+currentPlan.length+' repas · '+people+' personne(s). Coche les produits au fur et à mesure.</p></div><button type="button" class="btn-secondary" id="print-shopping">Imprimer</button></div><p class="planner-note">Les ingrédients identiques sont regroupés. Les quantités ne sont pas multipliées automatiquement : vérifie les portions et les quantités indiquées dans chaque recette avant tes achats.</p><div class="shopping-list">'+items.map((x,i)=>'<label class="shopping-item"><input type="checkbox"><span>'+x.text+'</span>'+(x.count>1?'<small>utilisé dans '+x.count+' recettes</small>':'')+'</label>').join('')+'</div>';
-  $p('print-shopping').addEventListener('click',()=>window.print());
+  box.innerHTML='<div class="section-head"><div><span class="eyebrow">PRÊT POUR LES COURSES</span><h2>Ta liste de courses</h2><p>'+plan.length+' éléments · '+p.people+' personne(s) · ingrédients issus des recettes choisies.</p></div><button type="button" class="btn-secondary" id="print-shopping">Imprimer</button></div><p class="planner-note">Les lignes identiques sont regroupées, mais les unités et quantités des recettes ne sont pas additionnées automatiquement. Les ingrédients sont ceux écrits dans chaque recette : vérifie les portions et les éventuels allergènes avant achat.</p><div class="shopping-list">'+[...items.values()].sort((a,b)=>a.text.localeCompare(b.text,'fr')).map(x=>'<label class="shopping-item"><input type="checkbox"><span>'+x.text+'</span>'+(x.recipes.length>1?'<small>'+x.recipes.length+' recettes</small>':'')+'</label>').join('')+'</div>';
+  el('print-shopping').addEventListener('click',()=>window.print());
  }
- $p('generate-week-plan')?.addEventListener('click',makePlan);
- $p('weekly-plan-output')?.addEventListener('click',e=>{const b=e.target.closest('[data-plan-recipe]');if(b)openRecipe(b.dataset.planRecipe)});
-})();
-</script></body></html>
+ el('generate-week-plan').addEventListener('click',makePlan);
+ el('weekly-plan-output').addEventListener('change',e=>{const sel=e.target.closest('[data-swap]');if(!sel)return;const item=plan.find(x=>x.id===Number(sel.dataset.swap)),r=recipes.find(x=>x.id===sel.value);if(item&&r){item.recipe=r;render()}});
+ el('weekly-plan-output').addEventListener('click',e=>{const b=e.target.closest('[data-plan-recipe]');if(b)openRecipe(b.dataset.planRecipe)});
+})();</script></body></html>
