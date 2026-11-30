@@ -1,4 +1,4 @@
-const CACHE = "mybulk-v7";
+const CACHE = "mybulk-v8";
 const FILES = ["./", "./index.html", "./manifest.json", "./icon.svg"];
 
 self.addEventListener("install", event => {
