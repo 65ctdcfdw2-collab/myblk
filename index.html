@@ -45,6 +45,53 @@
 .nutrition-photo-side{background-image:url('https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=900&q=85')}
 .nutrition-photo-third{background-image:url('https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=900&q=85')}
 @media(max-width:720px){.nutrition-visuals{grid-template-columns:1fr 1fr;gap:8px}.nutrition-photo{height:125px;padding:12px}.nutrition-photo-main{grid-column:1/-1;height:155px}.nutrition-photo b{font-size:14px}}
+
+/* MYBULK — finition visuelle premium */
+:root{--bg:#090b10;--panel:#11151d;--panel2:#181e28;--line:#252d3a;--muted:#929bad;--text:#f5f7fb;--lime:#c9fa72;--radius:20px}
+body{background:radial-gradient(ellipse at 78% -12%,#27351c55,transparent 38%),radial-gradient(ellipse at 0% 45%,#18223335,transparent 35%),var(--bg);letter-spacing:.01em}
+.sidebar{background:rgba(12,15,22,.94);backdrop-filter:blur(18px);border-right-color:#ffffff12}
+.brand{padding-bottom:40px}.brand-mark{border-radius:12px;box-shadow:0 0 28px #c6f36a35}
+.nav button{border:1px solid transparent;transition:background .2s,border-color .2s,transform .2s}
+.nav button.active{background:linear-gradient(100deg,#c6f36a20,#c6f36a08);border-color:#c6f36a22;box-shadow:inset 3px 0 var(--lime)}
+.main{padding-top:36px}
+.topbar{padding-bottom:18px;border-bottom:1px solid #ffffff0c;margin-bottom:26px}
+.topbar h1{font-size:30px;letter-spacing:-1.2px}
+.hero{border-radius:25px;min-height:285px;padding:34px;box-shadow:0 24px 65px #0008,inset 0 1px #ffffff18}
+.hero .tag{font-size:9px;letter-spacing:1.35px}
+.hero h2{font-size:clamp(29px,3.3vw,42px);line-height:1.08;letter-spacing:-1.7px}
+.hero p{font-size:13px;max-width:410px}
+.btn-primary,.btn-secondary,.date-pill,.icon-btn,.tab,.quick,.workout-card,.card,.stat,.quote-card{transition:transform .2s,border-color .2s,background .2s,box-shadow .2s}
+.btn-primary{box-shadow:0 7px 22px #c6f36a24}
+.btn-secondary{background:#10150f9c;backdrop-filter:blur(8px)}
+.card,.stat,.quote-card{border-color:#ffffff12;background:linear-gradient(145deg,#151a24,#10141c);box-shadow:0 14px 34px #0003}
+.stat{position:relative;overflow:hidden}
+.stat:after{content:"";position:absolute;width:90px;height:90px;right:-40px;top:-45px;border-radius:50%;background:#c6f36a0a;filter:blur(3px)}
+.stat:hover,.card:hover{border-color:#ffffff24}
+.stat-value{letter-spacing:-1px;font-size:28px}
+.section-head h2{font-size:19px;letter-spacing:-.55px}
+.section-head p,.page-intro p{font-size:12px}
+.week .day{padding:12px 2px}
+.day b{width:34px;height:34px}
+.quick{background:linear-gradient(145deg,#171d27,#11151d);border-color:#ffffff12;padding:19px;border-radius:17px}
+.quick span{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:12px;background:#c6f36a14}
+.quick b{font-size:13px}
+.workout-card{background:linear-gradient(145deg,#171d27,#10141c);border-color:#ffffff14;border-radius:19px}
+.workout-photo{height:178px}
+.workout-content{padding:0 20px 20px}
+.workout-card .btn-primary{border-radius:11px}
+.page-intro h2{font-size:27px;letter-spacing:-1px}
+.tab{padding:10px 15px;border-radius:11px}
+.tab.active{box-shadow:inset 0 0 0 1px #c6f36a1c}
+.field{background:#0c1017;border-color:#2a3240;border-radius:11px;padding:12px 13px}
+.field:focus{box-shadow:0 0 0 3px #c6f36a16}
+.food-row{border-color:#ffffff12!important}
+.nutrition-photo{border-radius:19px}
+.coach-box{box-shadow:0 18px 44px #0004}
+.toast{box-shadow:0 12px 35px #0006}
+@media(min-width:1200px){.hero-grid{grid-template-columns:minmax(0,1.8fr) minmax(280px,.8fr)}.stats{gap:18px}.main{padding-left:clamp(34px,4.2vw,68px);padding-right:clamp(34px,4.2vw,68px)}}
+@media(max-width:720px){.main{padding:17px 14px 100px}.topbar{padding-bottom:14px}.topbar h1{font-size:24px}.hero{padding:23px 21px;min-height:270px;border-radius:21px}.hero h2{font-size:31px}.stats{gap:9px}.stat{border-radius:15px}.stat-value{font-size:24px}.section-head{margin-top:26px}.quick{padding:14px}.quick b{font-size:12px}.workout-photo{height:155px}.page-intro h2{font-size:24px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
 </style></head>
 <body><div class="app">
 <aside class="sidebar">
